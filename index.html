@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduLogix Solutions - Premier IT Consulting firm specializing in AI-driven EdTech, School Management Systems, and Enterprise Software Development.">
+    <meta name="keywords" content="EduLogix, MERN Stack, EdTech, School ERP, AI Assessment, Software Development Noida, DotNet School, LearnyExam">
+    <meta name="author" content="EduLogix Solutions Pvt. Ltd.">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.edulogixsln.com/">
+    <meta property="og:title" content="EduLogix Solutions | Enterprise Software & EdTech">
+    <meta property="og:description" content="Digital Transformation for EdTech & Enterprises. Creators of LearnyExam and DOTNETSchool.">
+    <meta property="og:image" content="asset/logo.png">
+
+    <title>EduLogix Solutions | Enterprise Software & EdTech</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="asset/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6', 
+                        secondary: '#2563eb', 
+                        surface: '#0f172a', 
+                        surfaceLight: '#1e293b', 
+                        textMain: '#f8fafc', 
+                        textMuted: '#94a3b8', 
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: sweep .3s ease-in-out; }
+        @keyframes sweep { 0% {opacity: 0; transform: translateY(-10px)} 100% {opacity: 1; transform: translateY(0)} }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-blue-500/30 selection:text-blue-100">
+
+    <div id="preloader">
+        <div class="flex flex-col items-center gap-4">
+            <span class="loader"></span>
+            <span class="text-slate-400 text-sm font-medium tracking-widest animate-pulse">EDULOGIX</span>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 bg-[#020617]/80 backdrop-blur-xl border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex-shrink-0 flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-blue-500/20 rounded-full blur-xl group-hover:bg-blue-500/30 transition-all"></div>
+                        <img src="asset/logo.png" alt="EduLogix Logo" class="relative w-full h-full object-contain drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white group-hover:text-blue-100 transition-colors">EduLogix<span class="text-primary">Solutions</span></span>
+                </a>
+
+                <div class="hidden lg:flex space-x-6 items-center">
+                    <a href="#" class="text-sm font-medium text-white transition-colors" onclick="window.scrollTo(0,0)">Home</a>
+                    
+                    <div class="relative group h-full flex items-center">
+                        <button class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors flex items-center gap-1 py-6">
+                            Services <i data-lucide="chevron-down" class="w-4 h-4 mt-0.5"></i>
+                        </button>
+                        <div class="absolute top-full left-0 w-64 bg-surfaceLight border border-white/10 rounded-xl shadow-2xl p-2 dropdown-menu z-50 -mt-2">
+                            <a href="Pages/services.html#edtech" class="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group-hover/item:translate-x-1">
+                                <span class="text-primary font-bold mr-2">01.</span> EdTech Solution
+                            </a>
+                            <a href="Pages/services.html#enterprise" class="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                                <span class="text-indigo-400 font-bold mr-2">02.</span> Custom Software
+                            </a>
+                            <a href="Pages/services.html#enterprise" class="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                                <span class="text-emerald-400 font-bold mr-2">03.</span> Mobile Apps
+                            </a>
+                            <a href="Pages/services.html#consulting" class="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                                <span class="text-orange-400 font-bold mr-2">04.</span> IT Consulting
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#industries" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Industries</a>
+                    <a href="Pages/portfolio.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Portfolio</a>
+                    <a href="Pages/about.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">About Us</a>
+                    <a href="Pages/contact.html" class="px-5 py-2.5 bg-primary hover:bg-secondary text-white text-sm font-semibold rounded-lg transition-all shadow-[0_0_20px_-5px_rgba(59,130,246,0.5)] hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.7)] hover:-translate-y-0.5">Contact Us</a>
+                </div>
+
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 text-slate-400 hover:text-white focus:outline-none" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden mobile-menu-closed absolute top-20 w-full bg-[#020617]/95 border-b border-white/10 shadow-2xl backdrop-blur-xl h-screen overflow-y-auto">
+            <div class="px-4 pt-2 pb-24 space-y-1">
+                <a href="#" class="block px-3 py-3 text-base font-medium text-white bg-white/5 rounded-md" onclick="window.scrollTo(0,0)">Home</a>
+                <a href="Pages/services.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:text-white rounded-md">Services</a>
+                <a href="#industries" class="block px-3 py-3 text-base font-medium text-slate-300 hover:text-white rounded-md">Industries</a>
+                <a href="Pages/portfolio.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:text-white rounded-md">Portfolio</a>
+                <a href="Pages/about.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:text-white rounded-md">About Us</a>
+                <a href="Pages/contact.html" class="block w-full text-center px-4 py-3 mt-4 bg-primary text-white font-semibold rounded-lg hover:bg-secondary">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden hero-bg">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 mb-8 backdrop-blur-md hover:bg-blue-500/20 transition-colors cursor-default">
+                <i data-lucide="star" class="w-4 h-4"></i>
+                <span class="text-sm font-medium">Leading the Future of EdTech & Enterprise Solutions</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-8 leading-[1.1]">
+                Digital Transformation for <br class="hidden md:block"/>
+                <span class="text-gradient glow-text">EdTech & Enterprises</span>
+            </h1>
+            
+            <p class="mt-6 text-lg md:text-xl text-textMuted max-w-3xl mx-auto mb-12 leading-relaxed font-light">
+                We are a full-cycle software consultancy specializing in EdTech. From AI-driven assessment engines (LearnyExam) to comprehensive School Management Systems (DOTNETSchool).
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-20">
+                <a href="Pages/contact.html" class="relative px-8 py-4 bg-primary text-white font-bold rounded-xl hover:bg-secondary transition-all shadow-[0_0_20px_-5px_rgba(59,130,246,0.5)] hover:shadow-[0_0_35px_-5px_rgba(59,130,246,0.6)] text-lg flex items-center justify-center gap-2 transform hover:-translate-y-1 group overflow-hidden">
+                    <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12"></div>
+                    Start Your Project
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="Pages/services.html" class="px-8 py-4 bg-white/5 text-white font-semibold rounded-xl hover:bg-white/10 transition-all border border-white/10 backdrop-blur-md text-lg flex items-center justify-center gap-2 group">
+                    Our Expertise
+                    <i data-lucide="layers" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-slate-500 hidden md:block">
+                <i data-lucide="chevrons-down" class="w-6 h-6"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="py-12 bg-surfaceLight/30 border-y border-white/5 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 mb-8 text-center">
+            <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-widest">Technology Used</h2>
+        </div>
+        <div class="relative w-full overflow-hidden">
+            <div class="flex animate-scroll whitespace-nowrap gap-16 px-4">
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="code-2" class="text-blue-500"></i> .NET Core</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="atom" class="text-sky-400"></i> React</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="box" class="text-orange-500"></i> Docker</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="cloud" class="text-blue-400"></i> Azure</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="database" class="text-green-500"></i> MongoDB</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="cpu" class="text-indigo-500"></i> AI/ML</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="smartphone" class="text-purple-500"></i> Flutter</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="code-2" class="text-blue-500"></i> .NET Core</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="atom" class="text-sky-400"></i> React</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="box" class="text-orange-500"></i> Docker</div>
+                <div class="flex items-center gap-3 text-slate-400 font-semibold text-xl"><i data-lucide="cloud" class="text-blue-400"></i> Azure</div>
+            </div>
+            <div class="absolute top-0 left-0 h-full w-24 bg-gradient-to-r from-[#020617] to-transparent z-10"></div>
+            <div class="absolute top-0 right-0 h-full w-24 bg-gradient-to-l from-[#020617] to-transparent z-10"></div>
+        </div>
+    </section>
+
+    <section id="industries" class="py-24 bg-surface relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+             <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-widest uppercase text-sm mb-3">Sectors</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-white mb-4">Industries Served</h3>
+                <p class="text-textMuted text-lg">Delivering specialized digital solutions across key industry verticals.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-xl text-center group hover:bg-blue-900/20 hover:border-blue-500/30 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-400 mx-auto mb-4 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300 group-hover:scale-110 shadow-[0_0_0_rgba(59,130,246,0)] group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="relative z-10 font-bold text-white mb-2">Education</h4>
+                    <p class="relative z-10 text-sm text-slate-500 group-hover:text-slate-400">LMS, ERP, Assessment</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center group hover:bg-indigo-900/20 hover:border-indigo-500/30 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 w-12 h-12 bg-indigo-500/10 rounded-full flex items-center justify-center text-indigo-400 mx-auto mb-4 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 group-hover:scale-110 shadow-[0_0_0_rgba(99,102,241,0)] group-hover:shadow-[0_0_20px_rgba(99,102,241,0.4)]">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="relative z-10 font-bold text-white mb-2">Corporate</h4>
+                    <p class="relative z-10 text-sm text-slate-500 group-hover:text-slate-400">HR, Training, Workflow</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center group hover:bg-emerald-900/20 hover:border-emerald-500/30 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center text-emerald-400 mx-auto mb-4 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 group-hover:scale-110 shadow-[0_0_0_rgba(16,185,129,0)] group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                        <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="relative z-10 font-bold text-white mb-2">Healthcare</h4>
+                    <p class="relative z-10 text-sm text-slate-500 group-hover:text-slate-400">Records, Appointments</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center group hover:bg-orange-900/20 hover:border-orange-500/30 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 w-12 h-12 bg-orange-500/10 rounded-full flex items-center justify-center text-orange-400 mx-auto mb-4 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 group-hover:scale-110 shadow-[0_0_0_rgba(249,115,22,0)] group-hover:shadow-[0_0_20px_rgba(249,115,22,0.4)]">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="relative z-10 font-bold text-white mb-2">E-Commerce</h4>
+                    <p class="relative z-10 text-sm text-slate-500 group-hover:text-slate-400">Storefronts, Inventory</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-surfaceLight/20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-widest uppercase text-sm mb-3">Our Expertise</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-white mb-4">Comprehensive Services</h3>
+                <p class="text-textMuted text-lg mb-6">Explore our wide range of technical capabilities designed for modern businesses.</p>
+                <a href="Pages/services.html" class="inline-flex items-center text-blue-400 hover:text-white font-medium gap-2 transition-colors">
+                    View All Services <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-2xl group hover:border-blue-500/50">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center text-blue-400 mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i data-lucide="monitor-smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Custom Software Dev</h4>
+                    <p class="text-textMuted text-sm leading-relaxed mb-4">Tailor-made web and mobile applications built with scalable architectures to support business growth.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl group hover:border-indigo-500/50">
+                    <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center text-indigo-400 mb-6 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                        <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">AI & Machine Learning</h4>
+                    <p class="text-textMuted text-sm leading-relaxed mb-4">Implementing intelligent algorithms for automated assessment, personalized learning paths, and analytics.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl group hover:border-emerald-500/50">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400 mb-6 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                        <i data-lucide="cloud-cog" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Cloud Consulting</h4>
+                    <p class="text-textMuted text-sm leading-relaxed mb-4">Secure migration, deployment, and management of infrastructure on AWS and Azure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-surface relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-widest uppercase text-sm mb-3">Who We Are</h2>
+                <h3 class="text-3xl font-bold text-white mb-4">About EduLogix Solutions</h3>
+                <p class="text-lg text-slate-400 leading-relaxed">
+                    Founded in Noida, we bridge the gap between complex business challenges and elegant technical solutions. We are the partners behind successful digital transformations for educational institutions.
+                </p>
+                <div class="mt-6">
+                    <a href="Pages/about.html" class="inline-flex items-center gap-2 text-white border-b border-primary pb-1 hover:text-primary transition-colors">
+                        Read Our Story <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-white mb-1">35+</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest font-semibold">Experts</div>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-white mb-1">50+</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest font-semibold">Projects</div>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-white mb-1">20+</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest font-semibold">Clients</div>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold text-white mb-1">100%</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest font-semibold">Success</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-surfaceLight/20 relative border-t border-white/5">
+        <div class="w-[80%] mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-primary font-bold tracking-widest uppercase text-sm mb-3">FAQ</h2>
+                <h3 class="text-3xl font-bold text-white">Common Questions</h3>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <details class="group">
+                        <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-semibold hover:bg-white/5 transition-colors">
+                            <span>Do you provide ongoing support after deployment?</span>
+                            <span class="text-primary transition-transform duration-300 group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-4">
+                            Yes, we offer comprehensive Annual Maintenance Contracts (AMC) which include bug fixes, security updates, and server monitoring to ensure your software runs smoothly 24/7.
+                        </div>
+                    </details>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <details class="group">
+                        <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-semibold hover:bg-white/5 transition-colors">
+                            <span>Can you migrate our old data to the new system?</span>
+                            <span class="text-primary transition-transform duration-300 group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-4">
+                            Absolutely. Our data engineering team specializes in extracting data from legacy systems (Excel, Access, or older SQL DBs), cleaning it, and migrating it securely to the new database structure.
+                        </div>
+                    </details>
+                </div>
+                
+                 <div class="glass-card rounded-xl overflow-hidden">
+                    <details class="group">
+                        <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-semibold hover:bg-white/5 transition-colors">
+                            <span>What technologies do you specialize in?</span>
+                            <span class="text-primary transition-transform duration-300 group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-4">
+                            We are full-stack experts. For web, we use the MERN Stack (MongoDB, Express, React, Node) and .NET Core. For mobile, we use Flutter and React Native. We deploy on Azure and AWS cloud platforms.
+                        </div>
+                    </details>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <details class="group">
+                        <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-semibold hover:bg-white/5 transition-colors">
+                            <span>What is the typical timeline for a project?</span>
+                            <span class="text-primary transition-transform duration-300 group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-4">
+                            Timelines vary based on complexity. A standard school website might take 2-4 weeks, while a custom ERP solution typically requires 3-6 months from requirement gathering to final deployment.
+                        </div>
+                    </details>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <details class="group">
+                        <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-semibold hover:bg-white/5 transition-colors">
+                            <span>Do you offer flexible payment plans?</span>
+                            <span class="text-primary transition-transform duration-300 group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-4">
+                            Yes, we structure our payments based on project milestones. This ensures you only pay as we deliver tangible results, making the investment manageable for startups and institutions.
+                        </div>
+                    </details>
+                </div>
+
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <details class="group">
+                        <summary class="flex justify-between items-center p-6 cursor-pointer text-white font-semibold hover:bg-white/5 transition-colors">
+                            <span>How do you ensure data security?</span>
+                            <span class="text-primary transition-transform duration-300 group-open:rotate-180">
+                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed border-t border-white/5 pt-4">
+                            We follow industry-standard security protocols including SSL encryption, secure API endpoints, role-based access control (RBAC), and regular security audits to protect your sensitive data.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-surface relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-widest uppercase text-sm mb-3">Testimonials</h2>
+                <h3 class="text-3xl font-bold text-white mb-4">Client Stories</h3>
+                <p class="text-slate-400">Hear from the institutions and businesses we've helped transform.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl relative">
+                    <div class="absolute -top-4 left-8 w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-xl font-serif">"</div>
+                    <p class="text-slate-300 leading-relaxed mb-6 italic">
+                        "EduLogix transformed our entire administrative process. The DOTNETSchool ERP is intuitive and has saved us hundreds of hours in manual paperwork."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-12 h-12 rounded-full border-2 border-primary/50">
+                        <div>
+                            <h5 class="text-white font-semibold text-sm">John Doe</h5>
+                            <p class="text-xs text-primary">Principal, St. Xavier's School</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl relative">
+                    <div class="absolute -top-4 left-8 w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center text-white text-xl font-serif">"</div>
+                    <p class="text-slate-300 leading-relaxed mb-6 italic">
+                        "The AI proctoring in LearnyExam is world-class. It allowed us to conduct exams remotely with complete integrity during the lockdown."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="w-12 h-12 rounded-full border-2 border-indigo-500/50">
+                        <div>
+                            <h5 class="text-white font-semibold text-sm">Anita Sharma</h5>
+                            <p class="text-xs text-indigo-400">Director, Edutech Institute</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl relative">
+                    <div class="absolute -top-4 left-8 w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white text-xl font-serif">"</div>
+                    <p class="text-slate-300 leading-relaxed mb-6 italic">
+                        "Reliable, professional, and technically sound. The team handled our cloud migration flawlessly with zero data loss."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Client" class="w-12 h-12 rounded-full border-2 border-emerald-500/50">
+                        <div>
+                            <h5 class="text-white font-semibold text-sm">Rahul Malhotra</h5>
+                            <p class="text-xs text-emerald-400">CTO, FinCorp Solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-surfaceLight/20 relative border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
+                <div class="grid md:grid-cols-2">
+                    <div class="bg-gradient-to-br from-primary to-blue-900 p-10 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                        <div class="relative z-10">
+                            <h3 class="font-bold text-2xl mb-2">Get in Touch</h3>
+                            <p class="text-blue-100 mb-8">Ready to start your digital transformation? Contact us today.</p>
+                            
+                            <ul class="space-y-6">
+                                <li class="flex items-start gap-4">
+                                    <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold mb-1">Headquarters</div>
+                                        <span class="text-sm leading-relaxed opacity-90 text-blue-100">Noida, Uttar Pradesh - 201301</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold mb-1">Email</div>
+                                        <span class="text-sm opacity-90 text-blue-100">Hr@edulogixsln.com</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-10 bg-surface">
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-slate-300">Name</label>
+                                    <input type="text" required class="w-full bg-slate-800/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-slate-600" placeholder="John Doe">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-slate-300">Email</label>
+                                    <input type="email" required class="w-full bg-slate-800/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-slate-600" placeholder="john@company.com">
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-slate-300">Message</label>
+                                <textarea rows="3" required class="w-full bg-slate-800/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-slate-600" placeholder="Tell us about your requirements..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                                Send Message
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                        <div id="successMessage" class="hidden mt-6 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-400 text-center text-sm">
+                            <span class="flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                Thank you! We have received your inquiry.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#020617] text-slate-400 pt-20 pb-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-3 mb-6 text-white cursor-pointer group">
+                         <div class="relative w-10 h-10 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-blue-500/10 rounded-full blur-lg group-hover:bg-blue-500/20 transition-all"></div>
+                            <img src="asset/logo.png" alt="EduLogix Logo" class="relative w-full h-full object-contain">
+                        </div>
+                        <span class="font-bold text-xl">EduLogix</span>
+                    </div>
+                    <p class="text-sm leading-relaxed opacity-80 mb-6">
+                        Empowering institutions and enterprises with cutting-edge technology solutions.
+                    </p>
+                    <div class="flex gap-4">
+                         <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                         <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Our Solutions</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://www.dotnetschool.com" target="_blank" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> DOTNETSchool</a></li>
+                        <li><a href="https://learnyexam.com" target="_blank" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> LearnyExam AI</a></li>
+                        <li><a href="Pages/services.html" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Custom Dev</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="Pages/about.html" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> About Us</a></li>
+                        <li><a href="Pages/about.html#team" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Leadership</a></li>
+                        <li><a href="Pages/contact.html" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Newsletter</h4>
+                    <div class="flex flex-col gap-2">
+                        <input type="email" placeholder="Enter your email" class="bg-white/5 border border-white/10 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary w-full text-sm">
+                        <button class="bg-primary text-white px-4 py-3 rounded-lg hover:bg-secondary transition-colors text-sm font-semibold">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm opacity-60">
+                <div>&copy; 2025 Edulogix Solutions Pvt. Ltd. All rights reserved.</div>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-8 right-8 p-3 bg-primary text-white rounded-full shadow-lg hover:bg-secondary transition-all opacity-0 pointer-events-none transform translate-y-4 z-40">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <div id="cookie-banner" class="fixed bottom-0 w-full bg-surfaceLight/95 backdrop-blur-lg border-t border-white/10 p-4 z-50 transform translate-y-full transition-transform duration-500 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-300">
+                <span class="font-bold text-white">We value your privacy.</span> We use cookies to enhance your browsing experience.
+            </div>
+            <div class="flex gap-3">
+                <button id="cookie-decline" class="px-4 py-2 text-sm text-slate-400 hover:text-white transition-colors">Decline</button>
+                <button id="cookie-accept" class="px-6 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-secondary transition-colors shadow-lg shadow-blue-500/20">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

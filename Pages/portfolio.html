@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Portfolio | EduLogix Solutions</title>
+    <meta name="description" content="Explore our successful projects in EdTech, Enterprise Software, and Mobile App Development.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+     <link rel="icon" href="/asset/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6', 
+                        secondary: '#2563eb', 
+                        surface: '#0f172a', 
+                        surfaceLight: '#1e293b', 
+                        textMain: '#f8fafc', 
+                        textMuted: '#94a3b8', 
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .filter-btn.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.5);
+        }
+        .portfolio-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-item.hidden-item {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        .portfolio-item.show-item {
+            display: flex; /* Restores flex layout for the card */
+            animation: fadeIn 0.5s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-blue-500/30 selection:text-blue-100">
+
+    <div id="preloader">
+        <div class="flex flex-col items-center gap-4">
+            <span class="loader"></span>
+            <span class="text-slate-400 text-sm font-medium tracking-widest animate-pulse">EDULOGIX</span>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 bg-[#020617]/80 backdrop-blur-xl border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="../index.html" class="flex-shrink-0 flex items-center gap-3 cursor-pointer group">
+                    <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-blue-500/20 rounded-full blur-xl group-hover:bg-blue-500/30 transition-all"></div>
+                        <img src="../asset/logo.png" alt="EduLogix Logo" class="relative w-full h-full object-contain drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white group-hover:text-blue-100 transition-colors">EduLogix<span class="text-primary">Solutions</span></span>
+                </a>
+
+                <div class="hidden lg:flex space-x-6 items-center">
+                    <a href="../index.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Home</a>
+                    
+                    <div class="relative group h-full flex items-center">
+                        <button class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors flex items-center gap-1 py-6">
+                            Services <i data-lucide="chevron-down" class="w-4 h-4 mt-0.5"></i>
+                        </button>
+                        <div class="absolute top-full left-0 w-64 bg-surfaceLight border border-white/10 rounded-xl shadow-2xl p-2 dropdown-menu z-50 -mt-2">
+                            <a href="services.html#edtech" class="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">EdTech Solution</a>
+                            <a href="services.html#enterprise" class="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Enterprise Software</a>
+                            <a href="services.html#enterprise" class="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Mobile Development</a>
+                            <a href="services.html#consulting" class="block px-4 py-3 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">IT Consulting</a>
+                        </div>
+                    </div>
+
+                    <a href="../index.html#industries" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Industries</a>
+                    <a href="portfolio.html" class="text-sm font-medium text-white transition-colors bg-white/5 px-3 py-1 rounded-md">Portfolio</a>
+                    <a href="about.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">About Us</a>
+                    <a href="contact.html" class="px-5 py-2.5 bg-primary hover:bg-secondary text-white text-sm font-semibold rounded-lg transition-all shadow-[0_0_20px_-5px_rgba(59,130,246,0.5)] hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.7)] hover:-translate-y-0.5">Contact Us</a>
+                </div>
+
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 text-slate-400 hover:text-white focus:outline-none" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden mobile-menu-closed absolute top-20 w-full bg-[#020617]/95 border-b border-white/10 shadow-2xl backdrop-blur-xl h-screen overflow-y-auto">
+            <div class="px-4 pt-2 pb-24 space-y-1">
+                <a href="../index.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:text-white rounded-md">Home</a>
+                <a href="services.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:text-white rounded-md">Services</a>
+                <a href="../index.html#industries" class="block px-3 py-3 text-base font-medium text-slate-300 hover:text-white rounded-md">Industries</a>
+                <a href="portfolio.html" class="block px-3 py-3 text-base font-medium text-white bg-white/5 rounded-md">Portfolio</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-medium text-slate-300 hover:text-white rounded-md">About Us</a>
+                <a href="contact.html" class="block w-full text-center px-4 py-3 mt-4 bg-primary text-white font-semibold rounded-lg hover:bg-secondary">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-10 lg:pt-40 lg:pb-16 overflow-hidden hero-bg">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6">Our <span class="text-gradient">Work</span></h1>
+            <p class="text-xl text-textMuted max-w-3xl mx-auto">We don't just build software; we build success stories. Explore our featured case studies.</p>
+        </div>
+    </section>
+
+    <section class="py-12 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-white relative inline-block">
+                    Top Solutions Delivered & Maintaining
+                    <span class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-primary rounded-full"></span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-20">
+                <a href="https://www.dotnetschool.com" target="_blank" class="group relative overflow-hidden rounded-2xl glass-card p-1 hover:bg-gradient-to-br hover:from-blue-500/20 hover:to-purple-500/20 transition-all duration-500 block">
+                    <div class="bg-surfaceLight/50 p-8 rounded-xl h-full flex flex-col items-start relative z-10">
+                        <div class="w-14 h-14 bg-blue-500/20 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="graduation-cap" class="w-8 h-8 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-primary transition-colors">DOTNETSchool</h3>
+                        <p class="text-slate-400 mb-6 leading-relaxed">Enterprise-grade EDTECH platform providing structured learning in .NET and modern software technologies.</p>
+                        <div class="mt-auto flex items-center text-primary font-semibold group-hover:gap-2 transition-all">
+                            Visit Platform <i data-lucide="external-link" class="w-4 h-4 ml-2"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://learnyexam.com" target="_blank" class="group relative overflow-hidden rounded-2xl glass-card p-1 hover:bg-gradient-to-br hover:from-emerald-500/20 hover:to-teal-500/20 transition-all duration-500 block">
+                    <div class="bg-surfaceLight/50 p-8 rounded-xl h-full flex flex-col items-start relative z-10">
+                        <div class="w-14 h-14 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="bot" class="w-8 h-8 text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">LearnyExam - AI CHATBOT</h3>
+                        <p class="text-slate-400 mb-6 leading-relaxed">AI-driven examination and assessment system for scalable, secure online learning and analytics.</p>
+                        <div class="mt-auto flex items-center text-emerald-400 font-semibold group-hover:gap-2 transition-all">
+                            Visit Platform <i data-lucide="external-link" class="w-4 h-4 ml-2"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="pb-20 bg-surface" id="portfolio-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-2 rounded-full border border-white/10 text-slate-400 text-sm font-medium hover:text-white hover:bg-white/5 transition-all" data-filter="all">All Projects</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-white/10 text-slate-400 text-sm font-medium hover:text-white hover:bg-white/5 transition-all" data-filter="edtech">EdTech</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-white/10 text-slate-400 text-sm font-medium hover:text-white hover:bg-white/5 transition-all" data-filter="healthcare">Healthcare</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-white/10 text-slate-400 text-sm font-medium hover:text-white hover:bg-white/5 transition-all" data-filter="ecommerce">E-Commerce</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-white/10 text-slate-400 text-sm font-medium hover:text-white hover:bg-white/5 transition-all" data-filter="enterprise">Enterprise</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card hover:-translate-y-2 transition-transform duration-300 h-full flex flex-col" data-category="edtech">
+                    <div class="aspect-video bg-slate-800 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/50 to-slate-900 group-hover:scale-105 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="w-12 h-12 text-blue-400 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-xs font-bold text-white bg-blue-500/80 backdrop-blur-sm rounded-full">EdTech</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">University ERP System</h4>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed flex-1">A comprehensive campus management portal handling admission, fees, library, and examination modules for 5,000+ students.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">.NET Core</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">React</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">SQL Server</span>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center text-sm font-semibold text-blue-400 hover:text-white transition-colors gap-2 mt-auto">
+                            View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card hover:-translate-y-2 transition-transform duration-300 h-full flex flex-col" data-category="edtech">
+                    <div class="aspect-video bg-slate-800 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/50 to-slate-900 group-hover:scale-105 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="scan-face" class="w-12 h-12 text-indigo-400 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-xs font-bold text-white bg-indigo-500/80 backdrop-blur-sm rounded-full">AI / EdTech</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">AI Proctoring Engine</h4>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed flex-1">Automated exam proctoring solution using webcam feeds to detect suspicious behavior, integrating seamlessly with LMS platforms.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">Python</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">TensorFlow</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">WebRTC</span>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center text-sm font-semibold text-indigo-400 hover:text-white transition-colors gap-2 mt-auto">
+                            View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card hover:-translate-y-2 transition-transform duration-300 h-full flex flex-col" data-category="healthcare">
+                    <div class="aspect-video bg-slate-800 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/50 to-slate-900 group-hover:scale-105 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="activity" class="w-12 h-12 text-emerald-400 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-xs font-bold text-white bg-emerald-500/80 backdrop-blur-sm rounded-full">Healthcare</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Telemedicine App</h4>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed flex-1">Cross-platform mobile application for booking doctor appointments, video consultations, and digital prescription management.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">Flutter</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">Node.js</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">MongoDB</span>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center text-sm font-semibold text-emerald-400 hover:text-white transition-colors gap-2 mt-auto">
+                            View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card hover:-translate-y-2 transition-transform duration-300 h-full flex flex-col" data-category="ecommerce">
+                    <div class="aspect-video bg-slate-800 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-900/50 to-slate-900 group-hover:scale-105 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-12 h-12 text-orange-400 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-xs font-bold text-white bg-orange-500/80 backdrop-blur-sm rounded-full">E-Commerce</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">Multi-Vendor Marketplace</h4>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed flex-1">A robust B2B2C platform enabling multiple vendors to sell products with centralized inventory and automated commission splitting.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">MERN Stack</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">AWS S3</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">Stripe</span>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center text-sm font-semibold text-orange-400 hover:text-white transition-colors gap-2 mt-auto">
+                            View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card hover:-translate-y-2 transition-transform duration-300 h-full flex flex-col" data-category="enterprise">
+                    <div class="aspect-video bg-slate-800 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/50 to-slate-900 group-hover:scale-105 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="users" class="w-12 h-12 text-purple-400 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-xs font-bold text-white bg-purple-500/80 backdrop-blur-sm rounded-full">Enterprise</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Corporate HRMS Suite</h4>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed flex-1">End-to-end Human Resource Management System with payroll processing, leave management, and employee performance appraisal.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">ASP.NET MVC</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">Azure</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">Angular</span>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center text-sm font-semibold text-purple-400 hover:text-white transition-colors gap-2 mt-auto">
+                            View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl glass-card hover:-translate-y-2 transition-transform duration-300 h-full flex flex-col" data-category="enterprise">
+                    <div class="aspect-video bg-slate-800 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/50 to-slate-900 group-hover:scale-105 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="server" class="w-12 h-12 text-cyan-400 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all"></i>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-xs font-bold text-white bg-cyan-500/80 backdrop-blur-sm rounded-full">Cloud / Ent.</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Legacy Data Migration</h4>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed flex-1">Successful migration of 10TB+ of institutional data from on-premise Oracle servers to secure Azure Blob Storage.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">Azure Data Factory</span>
+                            <span class="px-2 py-1 bg-white/5 border border-white/10 rounded text-xs text-slate-300">SQL</span>
+                        </div>
+                        
+                        <a href="#" class="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-white transition-colors gap-2 mt-auto">
+                            View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <section class="py-24 bg-surfaceLight/20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-6">Have a similar project in mind?</h2>
+            <p class="text-slate-400 mb-8 text-lg">Let's discuss how we can tailor these solutions to your specific business needs.</p>
+            <a href="contact.html" class="inline-block px-8 py-4 bg-primary text-white font-bold rounded-xl hover:bg-secondary transition-all shadow-lg hover:-translate-y-1">
+                Start Your Project
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-[#020617] text-slate-400 pt-20 pb-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-3 mb-6 text-white cursor-pointer group">
+                         <div class="relative w-10 h-10 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-blue-500/10 rounded-full blur-lg group-hover:bg-blue-500/20 transition-all"></div>
+                            <img src="../asset/logo.png" alt="EduLogix Logo" class="relative w-full h-full object-contain">
+                        </div>
+                        <span class="font-bold text-xl">EduLogix</span>
+                    </div>
+                    <p class="text-sm leading-relaxed opacity-80 mb-6">
+                        Empowering institutions and enterprises with cutting-edge technology solutions.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Our Solutions</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="https://www.dotnetschool.com" target="_blank" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> DOTNETSchool</a></li>
+                        <li><a href="https://learnyexam.com" target="_blank" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> LearnyExam AI</a></li>
+                        <li><a href="services.html" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Custom Dev</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="about.html" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> About Us</a></li>
+                        <li><a href="about.html#team" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Leadership</a></li>
+                        <li><a href="contact.html" class="hover:text-primary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Newsletter</h4>
+                    <div class="flex flex-col gap-2">
+                        <input type="email" placeholder="Enter your email" class="bg-white/5 border border-white/10 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary w-full text-sm">
+                        <button class="bg-primary text-white px-4 py-3 rounded-lg hover:bg-secondary transition-colors text-sm font-semibold">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm opacity-60">
+                <div>&copy; 2025 Edulogix Solutions Pvt. Ltd. All rights reserved.</div>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <button id="back-to-top" class="fixed bottom-8 right-8 p-3 bg-primary text-white rounded-full shadow-lg hover:bg-secondary transition-all opacity-0 pointer-events-none transform translate-y-4 z-40">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <script src="../script.js"></script>
+
+</body>
+</html>
